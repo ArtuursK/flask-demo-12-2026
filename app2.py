@@ -29,10 +29,28 @@ def filter_sensor_data():
     result = mycursor.fetchall()
     return result
 
-
-#@app.route('/filter/data', methods=['POST'])
-# TODO - paņemt no datubāzes norādītajā
-#  intervālā esošos datus
+#{
+# "datums_no":"2026-11-16 12:00:00",
+# "datums_lidz":""}
+@app.route('/filter/data', methods=['POST'])
+def filter_post_sensor_data():
+    req_body = request.get_json()
+    datums1 = req_body.get("datums_no")
+    datums2 = req_body.get("datums_lidz")
+    mydb = mysql.connector.connect(
+        host="10.152.33.44",
+        user="root",
+        password="root",
+        database="mydb",
+        port="3308"
+    )
+    mycursor = mydb.cursor()
+    sql = ("SELECT * FROM mydb.sensoru_dati "
+           "where merijuma_laiks between %s and %s;")
+    val = (datums1, datums2)
+    mycursor.execute(sql, val)
+    result = mycursor.fetchall()
+    return result
 
 
 #
