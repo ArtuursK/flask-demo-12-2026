@@ -1,0 +1,48 @@
+
+
+
+
+
+Izslēdz VM
+
+Aiziet pie storage un pieliek jaunu Harddisk, izvēloties cik GB pielikt
+
+
+
+
+Ieslēgt VM un pārbaudīt vai jaunais disks redzams
+
+lsblk
+
+# piefiksē ka jaunais ir tieši /dev/sdb
+
+lsblk -f
+
+
+sudo wipefs -n /dev/sdb
+
+
+sudo pvcreate /dev/sdb
+
+
+ak122@ak122:~$ sudo pvs
+  PV         VG        Fmt  Attr PSize   PFree
+  /dev/sda3  ubuntu-vg lvm2 a--  <23.00g 11.50g
+  /dev/sdb             lvm2 ---   53.10g 53.10g
+ak122@ak122:~$
+
+
+
+
+
+sudo vgextend ubuntu-vg /dev/sdb
+
+
+
+sudo vgs
+
+
+
+sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
+
+
