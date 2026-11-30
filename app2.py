@@ -38,11 +38,11 @@ def filter_post_sensor_data():
     datums1 = req_body.get("datums_no")
     datums2 = req_body.get("datums_lidz")
     mydb = mysql.connector.connect(
-        host="10.152.33.44",
+        host="datubaze2",
         user="root",
         password="root",
         database="mydb",
-        port="3308"
+        port="3306"
     )
     mycursor = mydb.cursor()
     sql = ("SELECT * FROM mydb.sensoru_dati "
@@ -53,36 +53,36 @@ def filter_post_sensor_data():
     return result
 
 
-#
-# @app.route('/sensor/data', methods=['POST'])
-# def receive_sensor_data():
-#     data = request.get_json()
-#     print(data)
-#
-#     mydb = mysql.connector.connect(
-#         host="datubaze2",
-#         user="root",
-#         password="root",
-#         database="mydb",
-#         port="3306"
-#     )
-#
-#     mycursor = mydb.cursor()
-#
-#     # {'light': 410.05, 'temperature': 21.57, 'humidity': 99.99}
-#     for sensors, merijums in data.items():
-#         print(sensors, merijums)
-#         sql = "INSERT INTO sensoru_dati (sensora_nosaukums, merijums) VALUES (%s, %s)"
-#         val = (sensors, merijums)
-#         mycursor.execute(sql, val)
-#
-#     mydb.commit()
-#
-#     print(mycursor.rowcount, "record inserted.")
-#
-#     return jsonify({
-#         "status": "success",
-#         "received": data
-#     }), 200
-#
+
+@app.route('/sensor/data', methods=['POST'])
+def receive_sensor_data():
+    data = request.get_json()
+    print(data)
+
+    mydb = mysql.connector.connect(
+        host="datubaze2",
+        user="root",
+        password="root",
+        database="mydb",
+        port="3306"
+    )
+
+    mycursor = mydb.cursor()
+
+    # {'light': 410.05, 'temperature': 21.57, 'humidity': 99.99}
+    for sensors, merijums in data.items():
+        print(sensors, merijums)
+        sql = "INSERT INTO sensoru_dati (sensora_nosaukums, merijums) VALUES (%s, %s)"
+        val = (sensors, merijums)
+        mycursor.execute(sql, val)
+
+    mydb.commit()
+
+    print(mycursor.rowcount, "record inserted.")
+
+    return jsonify({
+        "status": "success",
+        "received": data
+    }), 200
+
 
