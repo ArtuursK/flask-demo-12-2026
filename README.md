@@ -133,3 +133,6 @@ volumes:
 Doties uz tīmekļa pārlūku un atvērt:
 ```<VM_servera_IP_adrese>:3000```
 
+Palaist
+```sudo docker compose up -d ```
+
